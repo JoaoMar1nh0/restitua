@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F1411">
-<title>Restitua · para advogados tributaristas</title>
+<title>Restitua · imposto pago a mais de volta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: de advogado pra advogado. Curto, exato, sem promessa
-   IDEA: o laudo que prova cada real, pronto pra protocolar
-   PICTURE: o app no celular lendo o SPED do cliente e o número subindo
-   COLOUR/TYPE: tinta, branco, verde dinheiro voltando; Archivo largo + Inter
-   LAYOUT: página que vende em cima, app de demonstração em tela própria */
+/* VOICE: fala com o dono da empresa. Curto, sem juridiquês, sem promessa
+   IDEA: o dinheiro do imposto voltando pro caixa, com prova
+   PICTURE: celular consultando o CNPJ e o valor subindo
+   COLOUR/TYPE: tinta, branco, verde dinheiro; Archivo largo + Inter
+   LAYOUT: página curta que vende + app em tela própria + área da equipe */
 :root{--bg:#F6F7F6;--card:#fff;--ink:#0F1411;--mut:#5F6B64;--line:#E2E7E4;--g:#00A868;--g2:#2BD68E;--gd:#075C3A;--gs:#E6F6EE;--r:#C8361F;--rs:#FCEDEA;--wa:#25D366;--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:115%;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,58px);font-weight:900}h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:19px;font-weight:800}
+h1{font-size:clamp(34px,6vw,54px);font-weight:900}h2{font-size:clamp(26px,4vw,38px);font-weight:800}h3{font-size:19px;font-weight:800}
 p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
-.money{white-space:nowrap;font-variant-numeric:tabular-nums}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.band{padding:clamp(48px,8vw,96px) 0}
+.band{padding:clamp(48px,8vw,92px) 0}
 .dark{background:var(--ink);color:#fff}.dark .mut{color:#9FB0A6}
 .logo{display:flex;align-items:center;gap:9px;font:900 21px Archivo;font-stretch:122%}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -29,310 +28,272 @@ p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
 .btn.go{background:var(--g);color:#fff}.btn.pri{background:var(--ink);color:#fff}.btn.ol{background:none;border:1.5px solid currentColor;color:inherit}
 .btn.wa{background:var(--wa);color:#05361c}.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
 .btn:disabled{opacity:.35}
-button:focus-visible,a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:28px 0 64px}
-.hero p.lead{font-size:20px;margin:18px 0 28px;max-width:30ch;color:#C9D4CD}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#9FB0A6}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:24px 0 64px}
+.hero .lead{font-size:20px;margin:18px 0 26px;max-width:32ch;color:#C9D4CD}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:#9FB0A6}
 .trust span::before{content:"✓ ";color:var(--g2);font-weight:800}
-.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#000;padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1.5px #2a332e inset}
-.ph{width:100%;height:100%;border-radius:34px;background:var(--bg);color:var(--ink);overflow:hidden;padding:22px 18px;display:flex;flex-direction:column}
+.phone{width:min(320px,100%);margin:0 auto;aspect-ratio:9/16;border-radius:44px;background:#000;padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1.5px #2a332e inset}
+.ph{width:100%;height:100%;border-radius:34px;background:var(--bg);color:var(--ink);overflow:hidden;padding:22px 18px}
 .ph .k{font-size:12px;color:var(--mut);margin-top:16px}
-.ph .n{font:900 36px/1 Archivo;font-stretch:108%;color:var(--gd);margin-top:4px}
+.ph .n{font:900 34px/1 Archivo;font-stretch:108%;color:var(--gd);margin-top:4px}
 .ph .bar{height:6px;border-radius:3px;background:var(--line);margin:14px 0 6px;overflow:hidden}.ph .bar i{display:block;height:100%;background:var(--g);width:0}
 .ph .row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px;display:flex;justify-content:space-between;gap:8px;opacity:0;transform:translateY(6px);transition:.4s}
-.ph .row.on{opacity:1;transform:none}
-.ph .row b{white-space:nowrap}
+.ph .row.on{opacity:1;transform:none}.ph .row b{white-space:nowrap}
 .ph .file{font:12px ui-monospace,Menlo,monospace;color:var(--mut)}
-/* sections */
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .st .num{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 16px Archivo;margin-bottom:16px}
 .st p{color:var(--mut);margin-top:8px}
-.vs{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px;background:var(--card);border-radius:18px;overflow:hidden}
-.vs th,.vs td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.vs th{font:700 13px Inter;color:var(--mut);background:#FAFBFA}
-.vs td:first-child{font-weight:700}
-.vs .us{background:var(--gs)}.vs th.us{color:var(--gd)}
-.y{color:var(--gd);font-weight:800}.x{color:#A3ACA6}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;align-items:stretch}
-.plan{background:#18201C;border:1px solid #2A352F;border-radius:22px;padding:26px;display:flex;flex-direction:column}
-.plan.main{background:#fff;color:var(--ink);border:2px solid var(--g2);position:relative}
-.plan.main .mut{color:var(--mut)}
-.plan .badge{position:absolute;top:-13px;left:24px;background:var(--g2);color:#05361c;font:800 12px Inter;padding:4px 12px;border-radius:20px}
-.plan .pr{font:900 44px/1 Archivo;font-stretch:108%;margin:14px 0 2px}
-.plan .pr small{font:600 16px Inter}
-.plan ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:9px;font-size:15px;flex:1}
-.plan li::before{content:"✓";color:var(--g2);font-weight:800;margin-right:8px}
-.plan.main li::before{color:var(--g)}
-.roi{margin-top:20px;background:#18201C;border-radius:16px;padding:16px 20px;font-size:15px;color:#C9D4CD}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.calc{background:#18201C;border:1px solid #2A352F;border-radius:22px;padding:24px}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #2A352F}.calc div:first-of-type{border-top:0}
+.calc b{white-space:nowrap}.calc .t b{color:var(--g2);font:900 26px Archivo}
+.pts{display:grid;gap:14px;margin-top:22px}.pts div{display:flex;gap:12px}.pts div::before{content:"✓";color:var(--g2);font-weight:900}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pc .pr{font:900 30px Archivo;font-stretch:108%}.pc .pr small{font:600 15px Inter;color:var(--mut)}
+.pc p{color:var(--mut);flex:1}
 .faq{margin-top:24px;display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";font:800 22px Archivo;color:var(--g)}
-.faq details[open] summary::after{content:"–"}
+.faq summary::after{content:"+";font:800 22px Archivo;color:var(--g)}.faq details[open] summary::after{content:"–"}
 .faq p{margin-top:10px;color:var(--mut)}
-.final{text-align:center}.final .ctas{justify-content:center;margin-top:26px}
+.final{text-align:center}.final .btn{margin-top:24px}
 .foot{padding:28px 0 40px;font-size:13px;color:var(--mut);text-align:center}
+.foot button{background:none;border:0;color:var(--mut);text-decoration:underline;font:13px Inter;cursor:pointer;padding:8px}
 .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sb));z-index:40;display:none}
-@media(min-width:861px){h1{font-size:46px;max-width:16ch}.phone{aspect-ratio:9/13}}
 /* app */
-#app{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
-#app.open{display:block}
-.ap{max-width:480px;margin:0 auto;min-height:100%;padding:0 20px calc(120px + var(--sb))}
+.app{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.app.open{display:block}
+.ap{max-width:480px;margin:0 auto;min-height:100%;padding:0 20px calc(130px + var(--sb))}
 .atop{display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;background:var(--bg);z-index:2}
-.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:16px}
 .ib.hide{visibility:hidden}
 .dots{display:flex;gap:5px}.dots i{width:18px;height:5px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--g)}
 .scr{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 .scr h2{font-size:30px;margin:8px 0 10px}.scr .sub{color:var(--mut);margin-bottom:22px}
+.inp{width:100%;font:600 20px Inter;letter-spacing:.02em;min-height:60px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:0 16px;color:var(--ink)}
+.inp:focus{border-color:var(--g);outline:0}
+.co{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;animation:in .3s ease}
+.co .h{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:12px;background:var(--gs);color:var(--gd);display:grid;place-items:center;font:900 15px Archivo;flex:none}
+.co small,.opt small{display:block;color:var(--mut);font-size:14px}
+.co dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px}.co dt{color:var(--mut)}.co dd{margin:0;font-weight:600}
+.est{background:var(--gs);color:var(--gd);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:15px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;cursor:pointer}
 .opt[aria-pressed=true]{border-color:var(--g);background:var(--gs)}
-.av{width:46px;height:46px;border-radius:12px;background:var(--gs);color:var(--gd);display:grid;place-items:center;font:900 15px Archivo;flex:none}
 .opt[aria-pressed=true] .av{background:var(--g);color:#fff}
-.opt b{display:block}.opt small{color:var(--mut);font-size:14px}
-.drop{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;background:#fff;margin-bottom:12px}
-.fl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:8px;animation:in .3s ease}
-.fl .ic{width:40px;height:40px;border-radius:10px;background:var(--gs);color:var(--gd);display:grid;place-items:center;font:900 10px Archivo;flex:none}
-.fl small{display:block;color:var(--mut);font-size:13px}
+.opt b{display:block}
 .ok{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 .big{font:900 clamp(44px,13vw,58px)/1 Archivo;font-stretch:106%;color:var(--gd);white-space:nowrap}
 .pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:22px 0 10px}.pbar i{display:block;height:100%;background:var(--g);width:0}
 .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
 .it .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.it .h b:last-child{white-space:nowrap;flex:none}
-.tag{display:inline-block;font:600 13px Inter;padding:3px 10px;border-radius:20px;background:var(--gs);color:var(--gd);margin-top:8px}.tag.w{background:#FFF4DE;color:#9A6200}
+.tag{display:inline-block;font:600 13px Inter;padding:3px 10px;border-radius:20px;background:var(--gs);color:var(--gd);margin-top:8px}
 .proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}.proof b{color:var(--ink)}
 .lnk{display:block;background:none;border:0;padding:8px 0 0;font:600 15px Inter;color:var(--gd);cursor:pointer}
 .alert{background:var(--rs);color:var(--r);border-radius:14px;padding:14px 16px;font-size:15px}
-.out{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;width:100%;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.out .ic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font:900 11px Archivo;flex:none}
-.out small{display:block;color:var(--mut);font-size:14px}
-.out::after{content:"›";margin-left:auto;font:800 24px Archivo;color:var(--mut)}
-.fee{display:flex;gap:8px;margin:6px 0 12px}.fee button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 16px Inter;cursor:pointer;color:var(--ink)}
-.fee button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:12px}
-.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.sum div:first-child{border-top:0}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.sum div:first-child{border-top:0}
+.sum b{white-space:nowrap}.sum .t b{color:var(--gd);font-size:19px}
+.tl{list-style:none;padding:0;margin:18px 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.tl li::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--line);background:#fff;margin:4px 0 0 4px;z-index:1}
+.tl li.on::before{background:var(--g);border-color:var(--g)}
+.tl li::after{content:"";position:absolute;left:12px;top:20px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::after{display:none}
+.tl small{display:block;color:var(--mut);font-size:14px}
 .acta{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:14px 20px calc(16px + var(--sb));background:linear-gradient(transparent,var(--bg) 28%);display:none}
-#app.open~.acta{display:block}
+.acta.on{display:block}
 .acta .in{max-width:440px;margin:0 auto;display:grid;gap:6px}.acta .btn{width:100%}
 .ghost{background:none;border:0;color:var(--mut);font:600 15px Inter;min-height:40px;cursor:pointer}
-.sheet{position:fixed;inset:0;z-index:70;background:rgba(10,14,12,.55);display:none;align-items:flex-end;justify-content:center}
-.sheet.open{display:flex}
-.sheet .pg{background:#fff;width:min(560px,100%);max-height:86dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 22px calc(22px + var(--sb));animation:up .3s ease}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.doc{font:15px/1.7 Georgia,serif;color:#222;border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
-.doc .c{text-align:center;font-weight:700;margin-bottom:10px}
-@media(max-width:860px){
- .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:12px}
- .steps3,.plans{grid-template-columns:minmax(0,1fr)}
- .plan.main{order:-1}
- .vs .hide{display:none}
- .sticky.show{display:block}.foot{padding-bottom:110px}
-}
+/* equipe */
+.rad{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.rad b{display:block;font-size:15px}.rad small{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:4px 0 14px;scrollbar-width:none}
+.chip{flex:none;font:600 14px Inter;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(min-width:861px){h1{max-width:17ch}}
+.phone{aspect-ratio:auto}.ph{min-height:420px}.ph .row span{min-width:0;font-size:12px}
+@media(max-width:600px){.hero h1{font-size:clamp(32px,9.6vw,42px)}}
+@media(max-width:860px){.hero,.deal{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding-top:8px}.steps3,.par{grid-template-columns:minmax(0,1fr)}.sticky.show{display:block}.foot{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="dark">
-  <div class="wrap">
-    <nav class="nav"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M10 21V11h6.5a3.5 3.5 0 0 1 0 7H12" fill="none" stroke="#0F1411" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m15 15-3 3 3 3" fill="none" stroke="#00A868" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Restitua</div>
-    <button class="btn ol sm" data-open>Testar</button></nav>
-    <div class="hero">
-      <div>
-        <h1>O laudo de recuperação tributária com prova nota por nota. O cliente continua seu.</h1>
-        <p class="lead">Você sobe o SPED do cliente. O Restitua acha o imposto pago a mais, prova nota por nota e monta o pedido.</p>
-        <div class="ctas"><button class="btn go" data-open>Testar com um cliente, grátis</button></div>
-        <div class="trust"><span>ICMS, ICMS-ST e federais</span><span>5 anos com SELIC</span><span>monitora todo mês</span></div>
-      </div>
-      <div class="phone"><div class="ph" id="ph"></div></div>
+<header class="dark"><div class="wrap">
+  <nav class="nav"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M10 21V11h6.5a3.5 3.5 0 0 1 0 7H12" fill="none" stroke="#0F1411" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m15 15-3 3 3 3" fill="none" stroke="#00A868" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Restitua</div>
+  <button class="btn ol sm" data-open>Consultar CNPJ</button></nav>
+  <div class="hero">
+    <div>
+      <h1>Sua empresa pode ter pago imposto a mais. A gente pede de volta.</h1>
+      <p class="lead">Conferimos 5 anos de notas e guias. Você só paga se o dinheiro voltar.</p>
+      <button class="btn go" data-open>Consultar meu CNPJ, grátis</button>
+      <div class="trust"><span>Nada antes</span><span>Prova nota por nota</span><span>Valor corrigido</span></div>
     </div>
+    <div class="phone"><div class="ph" id="ph"></div></div>
   </div>
-</header>
+</div></header>
 
 <section class="band"><div class="wrap">
-  <h2>Do arquivo ao protocolo, sem planilha</h2>
+  <h2>Três passos. Quase tudo fica com a gente</h2>
   <div class="steps3">
-    <div class="st"><div class="num">1</div><h3>Sobe o SPED</h3><p>EFD ICMS/IPI, XML das notas e EFD-Contribuições.</p></div>
-    <div class="st"><div class="num">2</div><h3>Recebe o relatório</h3><p>Cada valor aponta a nota e o registro de origem. É isso que segura o pedido na SEFAZ.</p></div>
-    <div class="st"><div class="num">3</div><h3>Você revisa e assina</h3><p>Pedido administrativo pronto e proposta de honorário de êxito. Nada sai sem a sua revisão.</p></div>
+    <div class="st"><div class="num">1</div><h3>Você digita o CNPJ</h3><p>Em segundos aparece se o seu segmento costuma ter crédito.</p></div>
+    <div class="st"><div class="num">2</div><h3>Libera o acesso</h3><p>Por procuração digital ou o seu contador manda os arquivos. A gente faz o resto.</p></div>
+    <div class="st"><div class="num">3</div><h3>Recebe o resultado</h3><p>Valor, prova de cada real e o pedido pronto. Você decide se segue.</p></div>
   </div>
 </div></section>
 
-<section class="band dark" style="padding:clamp(40px,6vw,72px) 0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center">
-  <div><h2>Depois do primeiro laudo, ele continua olhando</h2><p class="mut" style="margin-top:12px">Todo mês o contador manda o SPED novo e o Restitua confere sozinho. Você recebe aviso quando aparece crédito novo ou quando um valor está pra prescrever.</p></div>
-  <div style="display:grid;gap:10px">
-    <div class="roi" style="margin:0;display:flex;justify-content:space-between;gap:12px"><span>Rede Farma Vida · SPED de out/2026</span><b style="color:var(--g2);white-space:nowrap">+ R$ 31 mil</b></div>
-    <div class="roi" style="margin:0;display:flex;justify-content:space-between;gap:12px"><span>Auto Peças Horizonte · nov/2021 vence em 12 dias</span><b style="color:#FF9C8A;white-space:nowrap">R$ 26 mil</b></div>
-    <div class="roi" style="margin:0;display:flex;justify-content:space-between;gap:12px"><span>Distribuidora Bebidas Vale · sem novidade</span><b style="color:#9FB0A6">ok</b></div>
-    <span class="mut sm">Avisos de exemplo</span>
-  </div></div></section>
+<section class="band dark"><div class="wrap deal">
+  <div><h2>Se não voltar, você não paga</h2>
+    <div class="pts"><div>Ficamos com 20% do que voltar, cobrados só quando o dinheiro cai ou o crédito é usado. O resto é seu.</div><div>Restituição em dinheiro ou crédito pra abater imposto futuro.</div><div>Se o fisco negar, você decide se quer seguir na Justiça, com o advogado que escolher.</div></div></div>
+  <div class="calc"><span class="mut sm">Conta de exemplo</span>
+    <div><span>Volta pra empresa</span><b>R$ 1.000.000</b></div><div><span>Restitua (20%)</span><b>R$ 200.000</b></div><div class="t"><span>Fica no seu caixa</span><b>R$ 800.000</b></div></div>
+</div></section>
 
 <section class="band"><div class="wrap">
-  <h2>O que existe hoje e o que muda</h2>
-  <div style="overflow-x:auto"><table class="vs">
-    <thead><tr><th></th><th class="hide">Software de contador</th><th class="hide">Empresa de recuperação</th><th class="hide">Calculadora jurídica</th><th class="us">Restitua</th></tr></thead>
-    <tbody>
-      <tr><td>Feito pra advogado</td><td class="hide x">Não</td><td class="hide x">Não</td><td class="hide y">Sim</td><td class="us y">Sim</td></tr>
-      <tr><td>Acha o crédito sozinho no SPED</td><td class="hide y">Sim</td><td class="hide y">Sim</td><td class="hide x">Você diz a tese</td><td class="us y">Sim</td></tr>
-      <tr><td>ICMS-ST estadual</td><td class="hide y">Sim</td><td class="hide x">Foco federal</td><td class="hide x">Parcial</td><td class="us y">Sim</td></tr>
-      <tr><td>Prova nota por nota</td><td class="hide">Planilha</td><td class="hide x">Interno</td><td class="hide x">Não</td><td class="us y">No laudo</td></tr>
-      <tr><td>Pedido pronto pra protocolar</td><td class="hide x">Não</td><td class="hide">Eles fazem</td><td class="hide x">Não</td><td class="us y">Sim</td></tr>
-      <tr><td>O cliente é de quem</td><td class="hide">Do contador</td><td class="hide x">Deles</td><td class="hide">Seu</td><td class="us y">Seu</td></tr>
-      <tr><td>Monitoramento mensal</td><td class="hide y">Sim</td><td class="hide x">Não</td><td class="hide x">Não</td><td class="us y">Sim</td></tr>
-      <tr><td>Preço na página</td><td class="hide x">Sob consulta</td><td class="hide x">Parte do êxito</td><td class="hide y">Sim</td><td class="us y">Sim</td></tr>
-    </tbody></table></div>
-</div></section>
-
-<section class="band dark"><div class="wrap">
-  <h2>Preço fixo. Nada sai do seu honorário.</h2>
-  <p class="mut" style="margin-top:10px">Comece com um diagnóstico grátis. Assine quando o primeiro laudo valer a pena.</p>
-  <div class="plans">
-    <div class="plan"><h3>Teste</h3><div class="pr">R$ 0</div><span class="mut sm">1 cliente, sem cartão</span>
-      <ul><li>1 diagnóstico completo</li><li>Relatório com prova por nota</li><li>Proposta de honorário</li></ul><button class="btn ol" data-open>Testar agora</button></div>
-    <div class="plan main"><span class="badge">Recomendado</span><h3>Advogado</h3><div class="pr">R$ 397<small>/mês</small></div><span class="mut sm">ou R$ 3.970 no ano · CNPJ extra R$ 29</span>
-      <ul><li>15 CNPJs monitorados todo mês</li><li>Pedido administrativo pronto</li><li>Relatório com a sua marca</li><li>Alerta de prazo que vence</li></ul><button class="btn go" data-open>Começar com o teste grátis</button></div>
-    <div class="plan"><h3>Escritório</h3><div class="pr">R$ 897<small>/mês</small></div><span class="mut sm">até 5 advogados</span>
-      <ul><li>60 CNPJs monitorados</li><li>Portal pro contador parceiro</li><li>Petição pra tese judicial</li><li>Suporte de tributarista</li></ul><button class="btn ol" data-open>Começar com o teste grátis</button></div>
+  <h2>É contador ou advogado?</h2>
+  <div class="par">
+    <div class="pc"><h3>Contador parceiro</h3><div class="pr">Grátis <small>pra você</small></div><p>Você indica os clientes e sobe os arquivos num portal. A gente faz a recuperação, você acompanha cada caso e recebe parte do resultado.</p><button class="btn ol" data-team="contador">Ver o portal</button></div>
+    <div class="pc"><h3>Advogado tributarista</h3><div class="pr">R$ 397 <small>/mês</small></div><p>Rode o diagnóstico nos clientes que já são seus. Relatório com prova por nota, pedido pronto e monitoramento mensal. Preço fixo, nada do seu honorário.</p><button class="btn ol" data-team="advogado">Conhecer o plano</button></div>
   </div>
-  <div class="roi">Conta ilustrativa: um crédito de R$ 1 milhão a 20% de êxito daria R$ 200 mil de honorário, se o fisco reconhecer o crédito.</div>
 </div></section>
 
-<section class="band"><div class="wrap" style="max-width:760px">
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:760px">
   <h2>Dúvidas</h2>
   <div class="faq">
-    <details><summary>Isso não é captação de cliente?</summary><p>Não. O Restitua trabalha só com os arquivos de quem já é seu cliente ou te mandou o SPED. Ele não prospecta empresa nem fala com ninguém por você.</p></details>
-    <details><summary>Quais teses ele procura?</summary><p>ICMS-ST pago sobre base presumida maior que a venda (STF Tema 201), ICMS na base do PIS e da COFINS (Tema 69) e guia paga em duplicidade. Cada tese vem marcada com o grau de segurança.</p></details>
-    <details><summary>E o sigilo dos dados do cliente?</summary><p>Os arquivos ficam no seu espaço, criptografados, e você apaga quando quiser. Ninguém da Restitua acessa sem a sua autorização.</p></details>
-    <details><summary>Preciso saber mexer em SPED?</summary><p>Não. Você arrasta os arquivos que o contador do cliente manda. O resto é automático.</p></details>
-    <details><summary>O Restitua fica com parte do meu honorário?</summary><p>Não. A assinatura é preço fixo. O honorário é seu e do seu cliente, e o Estatuto da OAB não permite dividir honorário com quem não é advogado.</p></details>
-    <details><summary>Posso cancelar?</summary><p>Quando quiser, sem multa. Os laudos que você gerou continuam seus.</p></details>
+    <details><summary>Isso é legal?</summary><p>Sim. Quem pagou imposto indevido pode pedir de volta o que pagou nos últimos 5 anos (CTN, arts. 165 e 168). Na Receita, o valor é corrigido pela SELIC. No ICMS, segue a regra do seu estado. O pedido é feito na SEFAZ ou na Receita.</p></details>
+    <details><summary>É seguro liberar o acesso?</summary><p>Você escolhe o que liberar e cancela quando quiser. Se preferir, o seu contador manda os arquivos direto.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>O diagnóstico sai em poucos dias. A devolução depende do órgão: na via administrativa, costuma levar de 3 meses a 2 anos.</p></details>
+    <details><summary>E se não tiver nada?</summary><p>Você não paga nada e fica sabendo que está em dia.</p></details>
   </div>
 </div></section>
 
 <section class="band dark final"><div class="wrap">
-  <h2>Faça o teste com um cliente seu</h2>
-  <p class="mut" style="margin-top:12px">Você descobre se tem crédito ali antes de falar em honorário.</p>
-  <div class="ctas"><button class="btn go" data-open>Testar grátis</button></div>
+  <h2>Descubra em 2 minutos se vale olhar</h2>
+  <button class="btn go" data-open>Consultar meu CNPJ, grátis</button>
 </div></section>
-<div class="foot">Restitua · prévia de produto. Empresas, valores e preços de demonstração.</div>
-<div class="sticky"><button class="btn go" style="width:100%" data-open>Testar com um cliente, grátis</button></div>
+<div class="foot">Restitua · prévia de produto. Empresas e valores são exemplos.<br><button id="teamBtn">Área da equipe</button></div>
+<div class="sticky"><button class="btn go" style="width:100%" data-open>Consultar meu CNPJ, grátis</button></div>
 
-<div id="app" role="dialog" aria-label="Demonstração do Restitua"><div class="ap">
-  <div class="atop"><button class="ib" id="bk" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots"></div><button class="ib" id="cl" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+<div class="app" id="app" role="dialog" aria-label="Consulta Restitua"><div class="ap">
+  <div class="atop"><button class="ib" id="bk" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots"></div><button class="ib" data-close aria-label="Fechar">✕</button></div>
   <div id="scr"></div>
 </div></div>
-<div class="acta"><div class="in" id="cta"></div></div>
-<div class="sheet" id="sheet"><div class="pg" id="sheetC"></div></div>
+<div class="app" id="team" role="dialog" aria-label="Área da equipe"><div class="ap">
+  <div class="atop"><b style="font:900 18px Archivo;font-stretch:120%" id="tTitle">Área da equipe</b><span></span><button class="ib" data-close aria-label="Fechar">✕</button></div>
+  <div id="tscr"></div>
+</div></div>
+<div class="acta" id="acta"><div class="in" id="cta"></div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const R=v=>'R$ '+(v>=1e6?(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' mi':Math.round(v/1e3).toLocaleString('pt-BR')+' mil');
-const CL=[
- {id:'fv',ini:'FV',n:'Rede Farma Vida Ltda.',d:'Farmácias · Belo Horizonte/MG · Lucro Real',notas:'48.212',vence:41000,
-  T:[['ICMS-ST pago a mais',1840000,'Pacificada · STF Tema 201','',"<b>Protetor solar FPS 50 · NF-e 48.210 · mar/2024</b><br>Base presumida R$ 96,50. Vendido a R$ 74,90. Diferença de ICMS a restituir: R$ 3,89 por unidade, em 41.300 unidades no período."],
-     ['ICMS na base do PIS e da COFINS',210000,'Pacificada · STF Tema 69 · via PER/DCOMP','',"<b>EFD-Contribuições, registros M210 e M610</b><br>O ICMS ficou somado à receita antes de calcular PIS e COFINS em 2022 e 2023. A exclusão só começou em 2024."],
-     ['Guia paga em duplicidade',118000,'Direito direto · CTN art. 165','',"<b>DAE de mar/2023</b><br>Mesmo período, mesmo código de receita, recolhido 2 vezes."]]},
- {id:'ap',ini:'AP',n:'Auto Peças Horizonte Ltda.',d:'Autopeças · Contagem/MG · Lucro Real',notas:'31.904',vence:26000,
-  T:[['ICMS-ST pago a mais',1120000,'Pacificada · STF Tema 201','',"<b>Pastilha de freio dianteira · NF-e 22.871 · jul/2024</b><br>Base presumida R$ 182,40. Vendida a R$ 149,90. Diferença de ICMS a restituir: R$ 5,85 por unidade."],
-     ['ICMS na base do PIS e da COFINS',160000,'Pacificada · STF Tema 69 · via PER/DCOMP','',"<b>EFD-Contribuições, registros M210 e M610</b><br>O ICMS ficou somado à receita antes de calcular PIS e COFINS em 2022 e 2023. A exclusão só começou em 2024."]]},
- {id:'bv',ini:'BV',n:'Distribuidora Bebidas Vale Ltda.',d:'Bebidas · Uberlândia/MG · Lucro Real',notas:'96.440',vence:52000,
-  T:[['ICMS-ST pago a mais',2310000,'Pacificada · STF Tema 201','',"<b>Cerveja lata 350ml · NF-e 90.115 · out/2024</b><br>Base presumida R$ 4,20. Vendida a R$ 3,59. Diferença de ICMS a restituir: R$ 0,11 por unidade."],
-     ['Guia paga em duplicidade',64000,'Direito direto · CTN art. 165','',"<b>DAE de ago/2023</b><br>Mesmo período, mesmo código de receita, recolhido 2 vezes."]]}];
-CL.forEach(c=>c.tot=c.T.reduce((a,t)=>a+t[1],0));
-/* hero phone loop */
-const ph=$('ph');let pt=[];
+const WA='<svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+const EX={cnpj:'12.345.678/0001-90',n:'Farmácia Exemplo Ltda.',f:'Farmácia Exemplo',ini:'FE',cnae:'Comércio varejista de medicamentos',reg:'Lucro Real',cid:'Belo Horizonte/MG',ab:'2014',
+ T:[['ICMS-ST pago a mais',1840000,'Pacificada · STF Tema 201',"<b>Protetor solar FPS 50 · NF-e 48.210 · mar/2024</b><br>O estado cobrou como se fosse vendido a R$ 96,50. Foi vendido a R$ 74,90. A diferença de imposto volta."],
+    ['PIS e COFINS pagos em produto monofásico',210000,'Lei 10.147/2000',"<b>Apuração de 2022 e 2023</b><br>Remédio que já foi tributado na indústria entrou de novo na conta do PIS e da COFINS."],
+    ['Guia paga duas vezes',118000,'Pagamento indevido · CTN art. 165',"<b>Guia de mar/2023</b><br>Mesmo imposto, mesmo mês, paga 2 vezes."]],vence:41000};
+EX.tot=EX.T.reduce((a,t)=>a+t[1],0);
+/* hero phone */
+let pt=[];
 function phone(){
-  pt.forEach(clearTimeout);pt=[];const c=CL[0];
-  ph.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:900 15px Archivo;font-stretch:120%">Restitua</b><span style="font-size:11px;color:var(--mut)">Exemplo</span></div>
-  <div class="k">${c.n}</div><div class="n" id="pn">R$ 0</div><div class="bar"><i id="pb"></i></div><div class="file" id="pf">Lendo SPED…</div><div id="pr"></div>`;
+  pt.forEach(clearTimeout);pt=[];
+  $('ph').innerHTML=`<div style="display:flex;justify-content:space-between"><b style="font:900 15px Archivo;font-stretch:120%">Restitua</b><span class="tag" style="margin:0;font-size:11px">Exemplo</span></div><div class="k">${EX.n}</div><div class="n" id="pn">R$ 0</div><div class="bar"><i id="pb"></i></div><div class="file" id="pf"></div><div id="pr"></div>`;
   const t0=performance.now(),D=3600;
-  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/D);if(!$('pn'))return;$('pn').textContent=R(c.tot*(1-Math.pow(1-p,2.4)));$('pb').style.width=p*100+'%';
-    $('pf').textContent=p<1?'EFD_ICMS_IPI_'+(2021+Math.floor(p*5))+'.txt':'Laudo pronto';
-    if(p<1)requestAnimationFrame(tick);else c.T.forEach((t,i)=>pt.push(setTimeout(()=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span>${t[0]}</span><b>${R(t[1])}</b>`;$('pr').append(d);requestAnimationFrame(()=>d.classList.add('on'))},300+i*450)))};
+  const tick=()=>{if(!$('pn'))return;const p=Math.min(1,(performance.now()-t0)/D);$('pn').textContent=R(EX.tot*(1-Math.pow(1-p,2.4)));$('pb').style.width=p*100+'%';$('pf').textContent=p<1?'Conferindo '+(2021+Math.floor(p*5)):'Pronto';
+    if(p<1)requestAnimationFrame(tick);else EX.T.forEach((t,i)=>pt.push(setTimeout(()=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span>${t[0]}</span><b>${R(t[1])}</b>`;$('pr').append(d);requestAnimationFrame(()=>d.classList.add('on'))},300+i*450)))};
   requestAnimationFrame(tick);pt.push(setTimeout(phone,9500));
 }
 phone();
-new IntersectionObserver(([e])=>document.querySelector('.sticky').classList.toggle('show',!e.isIntersecting)).observe(document.querySelector('.hero .ctas'));
+new IntersectionObserver(([e])=>document.querySelector('.sticky').classList.toggle('show',!e.isIntersecting)).observe(document.querySelector('.hero .btn'));
 /* app */
-let st=0,cl=null,fee=20,tm=[];
+let st=0,acc=null,tm=[],cur=null;
 const N=5;
-function open(){$('app').classList.add('open');document.body.style.overflow='hidden';st=0;cl=null;render()}
-function close(){$('app').classList.remove('open');document.body.style.overflow='';tm.forEach(clearTimeout);sheet(false)}
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=open);
-$('cl').onclick=close;
-$('bk').onclick=()=>{if(st===3)st=1;else st=Math.max(0,st-1);render()};
+function show(id){['app','team'].forEach(x=>$(x).classList.toggle('open',x===id));cur=id;document.body.style.overflow=id?'hidden':'';$('acta').classList.toggle('on',!!id);if(!id)tm.forEach(clearTimeout)}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{st=0;acc=null;show('app');render()});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
+$('bk').onclick=()=>{st=st===3?1:Math.max(0,st-1);render()};
 const cta=h=>$('cta').innerHTML=h;
 function render(){
   tm.forEach(clearTimeout);tm=[];$('scr').onclick=null;
-  $('bk').classList.toggle('hide',st===0||st===2);
-  $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('');
-  [s0,s1,s2,s3,s4][st]();$('app').scrollTop=0;
+  $('bk').classList.toggle('hide',st===0||st===2||st===5);
+  $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<=Math.min(st,4)?'on':''}"></i>`).join('');
+  [s0,s1,s2,s3,s4,s5][st]();$('app').scrollTop=0;
 }
 function s0(){
-  $('scr').innerHTML=`<div class="scr"><h2>Qual cliente?</h2><p class="sub">Escolha um cliente de exemplo pra ver o Restitua funcionando.</p>
-  ${CL.map(c=>`<button class="opt" data-c="${c.id}" aria-pressed="${!!cl&&cl.id===c.id}"><span class="av">${c.ini}</span><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join('')}</div>`;
-  cta(`<button class="btn pri" id="nx" ${cl?'':'disabled'}>Continuar</button>`);
-  $('scr').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cl=CL.find(c=>c.id===b.dataset.c);render()}};
-  $('nx').onclick=()=>{st=1;render()};
+  $('scr').innerHTML=`<div class="scr"><h2>Qual o CNPJ?</h2><p class="sub">A consulta usa só dados públicos. Não precisa senha.</p>
+  <input class="inp" id="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" aria-label="CNPJ"><div id="res"></div></div>`;
+  cta(`<button class="btn pri" id="nx">Usar o CNPJ de exemplo</button>`);
+  const look=()=>{$('cnpj').value=EX.cnpj;$('res').innerHTML=`<div class="co"><div class="h"><span class="av">${EX.ini}</span><span><b>${EX.n}</b><small>${EX.cid} · desde ${EX.ab}</small></span></div>
+    <dl><dt>Atividade</dt><dd>${EX.cnae}</dd><dt>Regime</dt><dd>${EX.reg}</dd></dl></div>
+    <div class="est"><b>Vale olhar.</b> Farmácia no Lucro Real paga ICMS antecipado (substituição tributária), onde mais aparece imposto a mais.</div>`;
+    cta(`<button class="btn go" id="nx2">Continuar</button>`);$('nx2').onclick=()=>{st=1;render()}};
+  $('nx').onclick=look;$('cnpj').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,14);e.target.value=d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');if(d.length===14)look()};
 }
 function s1(){
-  $('scr').innerHTML=`<div class="scr"><h2>Arquivos do cliente</h2><p class="sub">Arraste o que o contador do cliente mandou.</p>
-  <div class="drop" id="dz"><b>Solte os arquivos aqui</b><br><span class="mut sm">SPED, XML ou ZIP</span></div><div id="fls"></div></div>`;
-  cta(`<button class="btn pri" id="nx">Usar os arquivos de exemplo</button>`);
-  $('nx').onclick=()=>{
-    const F=[['SPED','EFD ICMS/IPI','60 arquivos · nov/2021 a out/2026'],['NF-e','XML das notas',cl.notas+' notas de entrada e saída'],['EFD','EFD-Contribuições','60 arquivos']];
-    $('nx').disabled=true;$('dz').style.display='none';
-    F.forEach((f,i)=>tm.push(setTimeout(()=>{$('fls').insertAdjacentHTML('beforeend',`<div class="fl"><span class="ic">${f[0]}</span><span><b>${f[1]}</b><small>${f[2]}</small></span><span class="ok">✓</span></div>`)},250+i*350)));
-    tm.push(setTimeout(()=>{cta(`<button class="btn go" id="nx2">Rodar diagnóstico</button>`);$('nx2').onclick=()=>{st=2;render()}},1400));
-  };
+  $('scr').innerHTML=`<div class="scr"><h2>Como prefere liberar?</h2><p class="sub">Pra conferir de verdade, precisamos das notas e guias dos últimos 5 anos.</p>
+  <button class="opt" data-a="proc" aria-pressed="${acc==='proc'}"><span class="av">e-CAC</span><span><b>Procuração digital</b><small>Você autoriza com o certificado digital da empresa, na Receita e na SEFAZ. Cancela quando quiser.</small></span></button>
+  <button class="opt" data-a="cont" aria-pressed="${acc==='cont'}"><span class="av">CONT</span><span><b>Meu contador manda</b><small>Mandamos um link pro seu contador subir os arquivos.</small></span></button></div>`;
+  cta(`<button class="btn pri" id="nx" ${acc?'':'disabled'}>Liberar e conferir</button>`);
+  $('scr').onclick=e=>{const b=e.target.closest('[data-a]');if(b){acc=b.dataset.a;render()}};
+  $('nx').onclick=()=>{st=2;render()};
 }
 function s2(){
-  $('scr').innerHTML=`<div class="scr"><h2>Conferindo 60 meses</h2><p class="sub">${cl.notas} notas cruzadas com as guias pagas.</p>
-  <span class="mut sm">Crédito encontrado até agora</span><div class="big" id="n">R$ 0</div><div class="pbar"><i id="b"></i></div><div class="mut sm" id="f"></div></div>`;
+  $('scr').innerHTML=`<div class="scr"><h2>Conferindo 5 anos</h2><p class="sub">${acc==='cont'?'Arquivos recebidos do contador.':'Acesso autorizado.'} Nota por nota, guia por guia.</p>
+  <span class="mut sm">Pago a mais até agora</span><div class="big" id="n">R$ 0</div><div class="pbar"><i id="b"></i></div><div class="mut sm" id="f"></div></div>`;
   cta('');
   const t0=performance.now(),D=4200,M=[];for(let y=2021,m=11;M.length<60;){M.push(String(m).padStart(2,'0')+'/'+y);if(++m>12){m=1;y++}}
-  const tick=()=>{if(st!==2||!$('n'))return;const p=Math.min(1,(performance.now()-t0)/D);$('n').textContent=R(cl.tot*(1-Math.pow(1-p,2.4)));$('b').style.width=p*100+'%';$('f').textContent='Lendo '+M[Math.min(59,Math.floor(p*60))];
+  const tick=()=>{if(st!==2||!$('n'))return;const p=Math.min(1,(performance.now()-t0)/D);$('n').textContent=R(EX.tot*(1-Math.pow(1-p,2.4)));$('b').style.width=p*100+'%';$('f').textContent='Conferindo '+M[Math.min(59,Math.floor(p*60))];
     if(p<1)requestAnimationFrame(tick);else tm.push(setTimeout(()=>{st=3;render()},500))};
   requestAnimationFrame(tick);
 }
 function s3(){
-  $('scr').innerHTML=`<div class="scr"><span class="tag" style="margin:0 0 8px">Exemplo</span><br><span class="mut sm">${cl.n}</span><div class="big" style="margin:6px 0 4px">${R(cl.tot)}</div><p class="sub" style="margin-bottom:18px">crédito potencial identificado, corrigido pela SELIC</p>
-  ${cl.T.map((t,i)=>`<div class="it"><div class="h"><b>${t[0]}</b><b>${R(t[1])}</b></div><span class="tag ${t[3]}">${t[2]}</span><div class="proof" id="p${i}" hidden>${t[4]}</div><button class="lnk" data-p="${i}">Ver a prova</button></div>`).join('')}
-  <div class="alert">${R(cl.vence)} prescrevem nos próximos 30 dias se o pedido não for protocolado.</div></div>`;
-  cta(`<button class="btn pri" id="nx">Gerar entregáveis</button>`);
+  $('scr').innerHTML=`<div class="scr"><span class="tag" style="margin:0 0 8px">Exemplo</span><br><span class="mut sm">${EX.n} pagou a mais</span><div class="big" style="margin:6px 0 4px">${R(EX.tot)}</div><p class="sub" style="margin-bottom:18px">valor estimado, corrigido pela SELIC</p>
+  ${EX.T.map((t,i)=>`<div class="it"><div class="h"><b>${t[0]}</b><b>${R(t[1])}</b></div><span class="tag">${t[2]}</span><div class="proof" id="p${i}" hidden>${t[3]}</div><button class="lnk" data-p="${i}">Ver a prova</button></div>`).join('')}
+  <div class="alert">${R(EX.vence)} saem do prazo de 5 anos nos próximos 30 dias.</div></div>`;
+  cta(`<button class="btn pri" id="nx">Ver a proposta</button>`);
   $('scr').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=$('p'+b.dataset.p);p.hidden=!p.hidden;b.textContent=p.hidden?'Ver a prova':'Esconder'};
   $('nx').onclick=()=>{st=4;render()};
 }
 function s4(){
-  $('scr').innerHTML=`<div class="scr"><h2>Pronto pra protocolar</h2><p class="sub">Três documentos saem do mesmo diagnóstico.</p>
-  <button class="out" data-d="laudo"><span class="ic">PDF</span><span><b>Relatório de apuração</b><small>Com a nota de origem de cada valor</small></span></button>
-  <button class="out" data-d="pedido"><span class="ic">SEFAZ</span><span><b>Pedido de restituição</b><small>Modelo pronto, com os valores preenchidos</small></span></button>
-  <button class="out" data-d="prop"><span class="ic">R$</span><span><b>Proposta pro cliente</b><small>Honorário de êxito, pronta pra enviar</small></span></button>
-  <button class="opt" id="mon" aria-pressed="false" style="margin-top:6px"><span class="av">↻</span><span><b>Monitorar este CNPJ todo mês</b><small id="monT">Aviso quando surgir crédito novo ou prazo vencendo</small></span></button></div>`;
-  cta(`<button class="btn go" id="nx">Assinar e usar nos meus clientes</button><button class="ghost" id="re">Testar outro cliente</button>`);
-  $('scr').onclick=e=>{const b=e.target.closest('[data-d]');if(b)doc(b.dataset.d)};
-  $('nx').onclick=()=>{close();document.querySelector('.plans').scrollIntoView({behavior:'smooth',block:'center'})};
-  $('re').onclick=()=>{st=0;cl=null;render()};
-  $('mon').onclick=()=>{const on=$('mon').getAttribute('aria-pressed')!=='true';$('mon').setAttribute('aria-pressed',on);$('monT').textContent=on?'Ligado. Próxima conferência quando chegar o SPED de nov/2026':'Aviso quando surgir crédito novo ou prazo vencendo'};
+  $('scr').innerHTML=`<div class="scr"><h2>Só paga se voltar</h2><p class="sub">Nada agora. Os 20% são cobrados quando o dinheiro cai ou quando o crédito é usado pra abater imposto.</p>
+  <div class="sum"><div><span>Volta pra empresa</span><b>${R(EX.tot)}</b></div><div><span>Restitua 20%</span><b>${R(EX.tot*.2)}</b></div><div class="t"><span>Fica no seu caixa</span><b>${R(EX.tot*.8)}</b></div></div>
+  <p class="mut sm">Se não voltar nada, você não paga nada. Se o fisco negar, você decide se quer seguir na Justiça, com o advogado que escolher.</p></div>`;
+  cta(`<button class="btn go" id="nx">Assinar e começar</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent('Oi! Fiz a consulta no Restitua e quero entender a proposta da '+EX.n+'.')}" target="_blank" rel="noopener">${WA}Tirar dúvida no WhatsApp</a>`);
+  $('nx').onclick=()=>{st=5;render()};
 }
-function sheet(on){$('sheet').classList.toggle('open',on)}
-$('sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.closest('[data-x]'))sheet(false)};
-function doc(k){
-  const top=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="margin:0">Exemplo</span><button class="ib" data-x aria-label="Fechar">✕</button></div>`;
-  if(k==='laudo')$('sheetC').innerHTML=top+`<div class="doc"><div class="c">RELATÓRIO DE APURAÇÃO DE CRÉDITO TRIBUTÁRIO</div>Contribuinte: ${cl.n}<br>Período: nov/2021 a out/2026<br><br>${cl.T.map((t,i)=>`${i+1}. ${t[0]}: ${R(t[1])}<br><span style="color:#666;font-size:14px">${t[4].replace(/<[^>]+>/g,' ')}</span><br><br>`).join('')}Total corrigido pela SELIC: <b>${R(cl.tot)}</b></div>`;
-  if(k==='pedido')$('sheetC').innerHTML=top+`<div class="doc"><div class="c">ILMO. SR. DELEGADO FISCAL DA SECRETARIA DE ESTADO DE FAZENDA</div>${cl.n}, por seu advogado, vem requerer a RESTITUIÇÃO do ICMS recolhido por substituição tributária em valor superior ao devido, nos termos do art. 150, § 7º, da Constituição, do art. 10 da LC 87/96 e do decidido pelo STF no RE 593.849 (Tema 201), no montante de ${R(cl.T[0][1])}, conforme relatório anexo, que identifica cada operação…</div><p class="mut sm">O documento completo sai em Word, pra você revisar e assinar.</p>`;
-  if(k==='prop'){const draw=()=>{const msg=`Olá! Concluí o diagnóstico tributário da ${cl.n}. Identifiquei indícios de ${R(cl.tot)} pagos a mais nos últimos 5 anos, a confirmar na análise. Meus honorários são ${fee}% do que for efetivamente recuperado, sem custo antecipado. Podemos conversar?`;
-    $('sheetC').innerHTML=top+`<h3 style="margin:14px 0 4px">Honorário de êxito</h3><div class="fee">${[15,20,25,30].map(f=>`<button data-f="${f}" aria-pressed="${f===fee}">${f}%</button>`).join('')}</div>
-    <div class="sum"><div><span>Recupera</span><b class="money">${R(cl.tot)}</b></div><div><span>Seu honorário</span><b class="money" style="color:var(--gd)">${R(cl.tot*fee/100)}</b></div><div><span>Cliente fica com</span><b class="money">${R(cl.tot*(1-fee/100))}</b></div></div>
-    <a class="btn wa" style="width:100%" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Enviar pro cliente no WhatsApp</a>`;
-    $('sheetC').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fee=+b.dataset.f;draw()}}};draw();}
-  else $('sheetC').onclick=null;
-  sheet(true);
+function s5(){
+  $('scr').innerHTML=`<div class="scr"><h2>Tudo certo, ${EX.f}</h2><p class="sub">Contrato assinado. Você acompanha cada etapa por aqui.</p>
+  <ul class="tl"><li class="on"><span><b>Diagnóstico feito</b><small>${R(EX.tot)} encontrados</small></span></li><li class="on"><span><b>Contrato assinado</b><small>Hoje</small></span></li><li><span><b>Pedido protocolado</b><small>SEFAZ e Receita · em até 10 dias</small></span></li><li><span><b>Análise do órgão</b><small>Avisamos a cada movimentação</small></span></li><li><span><b>Dinheiro ou crédito liberado</b><small>Só aí cobramos os 20%</small></span></li></ul></div>`;
+  cta(`<button class="btn pri" data-close2>Voltar ao início</button>`);
+  document.querySelector('[data-close2]').onclick=()=>show(null);
 }
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('sheet').classList.contains('open'))sheet(false);else close()}});
-if(location.hash==='#app')open();
+/* equipe */
+const RAD=[['FE','Farmácia Exemplo Ltda.','Farmácia · Belo Horizonte/MG · Lucro Real','Alto'],['AP','Auto Peças Horizonte Ltda.','Autopeças · Contagem/MG · Lucro Real','Alto'],['BV','Distribuidora Bebidas Vale Ltda.','Bebidas · Uberlândia/MG · Lucro Real','Alto'],['CM','Construmais Materiais Ltda.','Material de construção · Betim/MG · Presumido','Médio'],['SP','Supermercado Exemplo Ltda.','Supermercado · Sete Lagoas/MG · Lucro Real','Médio']];
+let seg='Todos';
+function team(v){
+  show('team');tm.forEach(clearTimeout);
+  if(v==='contador'){$('tTitle').textContent='Portal do contador';$('tscr').innerHTML=`<div class="scr"><h2>Seus clientes indicados</h2><p class="sub">Você sobe os arquivos, a gente recupera e você acompanha. Exemplo.</p>
+    ${[['Farmácia Exemplo','Pedido protocolado',R(2168000)],['Auto Peças Horizonte','Em análise',R(1280000)],['Mercadinho Central','Sem crédito','R$ 0']].map(r=>`<div class="rad"><span class="av">${r[0].split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span><b>${r[0]}</b><small>${r[1]}</small></span><b>${r[2]}</b></div>`).join('')}</div>`;
+    cta(`<button class="btn go">Indicar cliente</button>`);return}
+  if(v==='advogado'){$('tTitle').textContent='Restitua para advogados';$('tscr').innerHTML=`<div class="scr"><h2>Seus clientes, seu honorário</h2><p class="sub">Assinatura de preço fixo. Nada do seu honorário fica com a gente.</p>
+    <div class="sum"><div><span>Plano Advogado</span><b>R$ 397/mês</b></div><div><span>CNPJs monitorados</span><b>15</b></div><div><span>Pedido administrativo pronto</span><b>Incluso</b></div><div><span>Relatório com a sua marca</span><b>Incluso</b></div></div>
+    <p class="mut sm">Você roda o diagnóstico só em quem já é seu cliente ou te mandou os arquivos. A ferramenta não prospecta por você.</p></div>`;
+    cta(`<button class="btn go">Testar com um cliente, grátis</button>`);return}
+  $('tTitle').textContent='Área da equipe';
+  const L=RAD.filter(r=>seg==='Todos'||r[3]===seg);
+  $('tscr').innerHTML=`<div class="scr"><h2>Radar</h2><p class="sub">Empresas com perfil de crédito, por dado público de CNPJ. Exemplo.</p>
+  <div class="chips">${['Todos','Alto','Médio'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===seg}">${s==='Todos'?s:'Potencial '+s.toLowerCase()}</button>`).join('')}</div>
+  ${L.map(r=>`<div class="rad"><span class="av">${r[0]}</span><span><b>${r[1]}</b><small>${r[2]}</small></span><a class="btn wa sm" style="padding:0 12px" aria-label="Mandar mensagem pra ${r[1]}" href="https://wa.me/?text=${encodeURIComponent('Olá! Sou da Restitua. Empresas do seu segmento costumam ter ICMS pago a mais nos últimos 5 anos. Fazemos a conferência grátis e só cobramos se o dinheiro voltar. Posso te mandar o link da consulta? Se não quiser receber, responda SAIR.')}" target="_blank" rel="noopener">${WA}</a></div>`).join('')}
+  <p class="mut sm" style="margin-top:12px">Contato feito pela consultoria, nunca pelo advogado. Só números comerciais, com opção de sair.</p></div>`;
+  cta('');
+  $('tscr').onclick=e=>{const b=e.target.closest('[data-s]');if(b){seg=b.dataset.s;team()}};
+}
+document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>team(b.dataset.team));
+$('teamBtn').onclick=()=>team();
+addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
 }
 </script>
 </body>
