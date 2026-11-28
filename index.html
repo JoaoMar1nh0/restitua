@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1411">
+<title>Restitua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: escritório tributário que fala como gente; seco, exato, sem enfeite
+   IDEA: a guia de imposto que volta. Cada real aponta a nota fiscal de onde saiu
+   PICTURE: o app aberto no meio do uso; o laudo com prova linha a linha
+   COLOUR/TYPE: papel branco, tinta quase preta, verde de dinheiro voltando; Archivo largo + Inter
+   LAYOUT: app de verdade. Celular: barra de abas embaixo. Desktop: menu lateral */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7F6,#0B0F0D);--card:light-dark(#FFFFFF,#131915);--ink:light-dark(#0F1411,#EDF2EE);
+--mut:light-dark(#5F6B64,#93A198);--line:light-dark(#E2E7E4,#222B26);--g:light-dark(#00A868,#2BD68E);
+--gd:light-dark(#075C3A,#9BF0C6);--gs:light-dark(#E6F6EE,#10261B);--r:light-dark(#C8361F,#FF7B66);--rs:light-dark(#FCEDEA,#2A1612);
+--a:light-dark(#9A6200,#F4BE5C);--as:light-dark(#FFF4DE,#2A2212);--wa:#25D366;
+--sb:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.wd{font-family:Archivo,Inter,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}h2{font-size:22px;font-weight:800}h3{font-size:17px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:13px}
+.num,.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;padding:22px 14px;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Archivo;font-stretch:125%;padding:0 8px 18px}
+.logo svg{flex:none}
+.nav{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--mut);font:600 15px Inter;padding:0 12px;min-height:44px;border-radius:10px;cursor:pointer;text-align:left;width:100%}
+.nav svg{width:20px;height:20px;flex:none}
+.nav[aria-current=true]{background:var(--gs);color:var(--gd)}
+.side .foot{margin-top:auto;padding:12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+main{padding:28px clamp(16px,3.2vw,44px) 60px;max-width:1120px;width:100%}
+.view[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin-top:6px;max-width:58ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi .v{font:800 clamp(19px,5.2vw,26px) Archivo;font-stretch:112%;margin-top:4px}
+.kpi.alert{background:var(--rs);border-color:transparent}.kpi.alert .v{color:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px Inter;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--g);border-color:var(--g);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#06331b}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.nav:focus-visible,.chip:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;font:600 14px Inter;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;font:16px Inter;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px 0 42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235F6B64' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px 50%}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:inherit;font:inherit}
+.row:first-child{border-top:0}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px Archivo;background:var(--gs);color:var(--gd)}
+.row b{display:block;font-size:15px}.row .r{text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter;padding:3px 9px;border-radius:20px;white-space:nowrap;background:var(--bg);color:var(--mut)}
+.pill.ok{background:var(--gs);color:var(--gd)}.pill.wa{background:var(--as);color:var(--a)}.pill.rd{background:var(--rs);color:var(--r)}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps span.on{background:var(--g)}
+.src{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.src:first-of-type{border-top:0}.src .ic{width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font:800 11px Archivo;color:var(--mut);flex:none}
+.src .tx{flex:1}.src .st{font:600 13px Inter;white-space:nowrap}
+.src.done .ic{background:var(--gs);color:var(--gd)}.src.done .st{color:var(--gd)}
+.files{font:13px/1.9 ui-monospace,Menlo,monospace;max-height:168px;overflow:hidden;color:var(--mut);mask-image:linear-gradient(#000 70%,transparent)}
+.files div::before{content:"✓ ";color:var(--g)}
+.counter{font:800 clamp(34px,4.4vw,50px)/1 Archivo;font-stretch:104%;color:var(--gd);white-space:nowrap}
+.yr{display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.yr .t{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.yr .t span{display:block;height:100%;background:var(--g);border-radius:5px;transition:width .7s}
+.yr.old .t span{background:var(--r)}
+.lau{border-top:1px solid var(--line);padding:16px 0}
+.lau summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;cursor:pointer;list-style:none}
+.lau summary::-webkit-details-marker{display:none}
+.ev{margin-top:12px;border-radius:12px;background:var(--bg);padding:4px 12px;font-size:13px}
+.ev div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}.ev div:first-child{border-top:0}
+.doc{background:#fff;color:#111;border-radius:6px;padding:clamp(18px,4vw,36px);box-shadow:0 1px 0 var(--line),0 18px 40px -20px rgba(0,0,0,.35);font-size:14px;line-height:1.6}
+.doc h3{font-size:20px;margin:14px 0 4px;color:#111}.doc .lh{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #111;padding-bottom:10px;font:700 12px Inter;color:#444}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0}.doc td{padding:7px 0;border-bottom:1px solid #e6e6e6}.doc td:last-child{text-align:right}
+.doc .tot td{font-weight:800;border-bottom:2px solid #111}
+input[type=range]{width:100%;accent-color:var(--g);height:40px}
+.lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lane .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:150px}
+.lane h3{font:700 13px Inter;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between}
+.tk{background:var(--bg);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+.tk b{display:block;font-size:14px}.tk button{margin-top:8px;min-height:34px;font-size:13px;padding:0 10px}
+.note{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--as);margin-bottom:10px}.note b{display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font:600 12px Inter;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line)}.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.demo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sb));z-index:30;background:var(--ink);color:var(--bg);border-radius:30px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;font:600 14px Inter;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.demo button{min-height:38px;border-radius:20px;border:0;font:700 13px Inter;padding:0 14px;cursor:pointer;background:var(--g);color:#fff}
+.demo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar{display:none}
+@media(min-width:901px){.demo{bottom:24px}}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ main{padding:18px 16px calc(96px + var(--sb))}
+ .mtop{display:flex!important}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--sb))}
+ .tabbar .nav{flex-direction:column;gap:3px;font-size:11px;padding:4px 0;min-height:54px;justify-content:center;text-align:center}
+ .g2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lane{grid-template-columns:minmax(0,1fr)}.lane .col{min-height:0}
+ .row{grid-template-columns:44px minmax(0,1fr)}.row .r{grid-column:2;text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+}
+.mtop{display:none;align-items:center;justify-content:space-between;margin-bottom:16px}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0F1411"/><path d="M10 21V11h6.5a3.5 3.5 0 0 1 0 7H12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m15 15-3 3 3 3" fill="none" stroke="#2BD68E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="21.5" r="2" fill="#2BD68E"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="4" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 21V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="shell">
+<aside class="side">
+  <div class="logo"><svg width="30" height="30"><use href="#mk"/></svg>Restitua</div>
+  <nav id="snav"></nav>
+  <div class="foot">Prévia com dados fictícios.<br>Nenhuma empresa real aparece aqui.</div>
+</aside>
+
+<main>
+  <div class="mtop"><div class="logo" style="padding:0"><svg width="28" height="28"><use href="#mk"/></svg>Restitua</div><span class="pill">Prévia</span></div>
+
+  <section class="view" id="v-inicio">
+    <div class="head"><div><h1>Imposto pago a mais volta pro caixa da empresa</h1><p class="mut">O Restitua lê o fiscal dos últimos 5 anos, acha o que a SEFAZ e a Receita cobraram errado e monta o pedido de devolução.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn go" id="playDemo">▶ Ver funcionando</button><button class="btn" data-go="estudo">Estudo de mercado</button></div></div>
+    <div class="g4" id="kpis"></div>
+    <div class="g2" style="margin-top:16px">
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2>Achados da semana</h2><button class="btn" data-go="radar" style="min-height:38px">Ver radar</button></div><div id="hot"></div></div>
+      <div class="card"><h2>Como funciona</h2>
+        <ol style="padding-left:20px;margin:12px 0 0;display:grid;gap:12px">
+          <li><b>Radar.</b> <span class="mut">Dado público de CNPJ indica quem tem perfil de crédito.</span></li>
+          <li><b>Autorização.</b> <span class="mut">A empresa libera o acesso por procuração eletrônica.</span></li>
+          <li><b>Laudo.</b> <span class="mut">Cada real aponta a nota fiscal de origem.</span></li>
+          <li><b>Pedido.</b> <span class="mut">Restituição ou compensação. Honorário só no êxito.</span></li>
+        </ol></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-radar" hidden>
+    <div class="head"><div><h1>Radar</h1><p class="mut">Empresas com perfil de crédito, pelo segmento, regime e porte. É estimativa: o valor real só sai no laudo.</p></div></div>
+    <input class="search" id="q" type="search" placeholder="Buscar empresa ou cidade" aria-label="Buscar">
+    <div class="chips" id="fSeg" style="margin:12px 0"></div>
+    <div class="card" style="padding:6px 14px" id="list"></div>
+  </section>
+
+  <section class="view" id="v-diagnostico" hidden>
+    <div class="head"><div><span class="pill" id="dPill">Escolha uma empresa no radar</span><h1 id="dName" style="margin-top:10px">Diagnóstico</h1><p class="mut" id="dMeta"></p></div></div>
+    <div class="steps"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+    <div class="g2">
+      <div class="card">
+        <h2>Acesso autorizado</h2><p class="mut sm" style="margin:6px 0 8px">A empresa outorga procuração no e-CAC e na SEFAZ do estado. Sem isso o app não lê nada.</p>
+        <div id="srcs"></div>
+        <button class="btn pri" id="run" style="width:100%;margin-top:10px">Ler os últimos 60 meses</button>
+        <div class="files" id="files" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <span class="mut sm">Crédito recuperável, corrigido pela SELIC</span>
+        <div class="counter" id="cnt">R$ 0</div>
+        <p class="sm mut" id="cntSub" style="margin-top:6px">Período nov/2021 a out/2026</p>
+        <div id="years" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px" id="laudoCard" hidden>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>Laudo</h2><button class="btn go" data-go="proposta">Gerar proposta</button></div>
+      <div id="laudo" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-proposta" hidden>
+    <div class="head"><div><h1>Proposta</h1><p class="mut">Sem custo na frente. O honorário sai do que voltar.</p></div></div>
+    <div class="g2">
+      <div class="doc" id="doc"><p>Rode um diagnóstico primeiro.</p></div>
+      <div>
+        <div class="card">
+          <label for="fee" style="display:flex;justify-content:space-between"><b>Honorário de êxito</b><b id="feeL" class="num">20%</b></label>
+          <input type="range" id="fee" min="10" max="30" value="20">
+          <div style="display:grid;gap:10px;margin-top:6px">
+            <div style="display:flex;justify-content:space-between"><span class="mut">Empresa recebe</span><b class="money" id="pE">—</b></div>
+            <div style="display:flex;justify-content:space-between"><span class="mut">Honorário</span><b class="money" id="pH">—</b></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:10px;margin-top:12px">
+          <a class="btn wa" id="waBtn" href="#proposta" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Enviar resumo no WhatsApp</a>
+          <button class="btn" id="copy">Copiar texto</button>
+          <button class="btn pri" id="toCart">Mandar pra carteira</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-carteira" hidden>
+    <div class="head"><div><h1>Carteira</h1><p class="mut">O dinheiro entra no fim da fila. Toque em avançar pra simular.</p></div></div>
+    <div class="g4" id="cK" style="margin-bottom:16px"></div>
+    <div class="lane" id="lane"></div>
+  </section>
+
+  <section class="view" id="v-estudo" hidden>
+    <div class="head"><div><h1>O negócio tem mercado. Dois pontos mudam o desenho</h1><p class="mut">Concorrentes, teses e caixa, com as fontes no chat.</p></div></div>
+    <div class="note"><div><b>Imposto não volta em dobro.</b><span class="mut">Dobro é regra do consumidor. Em tributo a devolução é simples, corrigida pela SELIC, dos últimos 5 anos.</span></div></div>
+    <div class="note"><div><b>Advogado não pode procurar a empresa.</b><span class="mut">O Código de Ética da OAB veda captar cliente, inclusive por terceiros. A consultoria roda radar e pedido administrativo; o advogado entra no processo. Validar no Tribunal de Ética do estado.</span></div></div>
+    <div class="card" style="margin-top:16px"><h2>Quem já faz</h2><table class="tbl" style="margin-top:8px"><thead><tr><th>Empresa</th><th>Como atua</th><th>Número divulgado</th></tr></thead><tbody id="comp"></tbody></table></div>
+    <div class="card" style="margin-top:16px"><h2>Teses que o app procura</h2><table class="tbl" style="margin-top:8px"><thead><tr><th>Tese</th><th>Situação</th><th>Cuidado</th></tr></thead><tbody id="tes"></tbody></table></div>
+    <div class="card" style="margin-top:16px"><h2>Onde ganhar</h2><ol id="dif" style="padding-left:20px;margin:12px 0 0;display:grid;gap:10px"></ol></div>
+    <div class="card" style="margin-top:16px"><h2>Caixa até o primeiro honorário</h2><p class="mut sm" style="margin-top:4px">Premissas suas, não dado de mercado.</p>
+      <div class="g2" style="margin-top:12px"><div id="sl"></div><div><div id="cashK" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px"></div><div id="cash" style="margin-top:10px"></div></div></div></div>
+  </section>
+</main>
+</div>
+
+<nav class="tabbar" id="tnav"></nav>
+<div class="demo" id="demo" hidden><span id="demoT">Demonstração</span><button id="demoX">Parar</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=v=>'R$ '+(v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':Math.round(v/1e3).toLocaleString('pt-BR')+' mil');
+const B=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const NAV=[['inicio','Início','i-home'],['radar','Radar','i-radar'],['diagnostico','Diagnóstico','i-doc'],['proposta','Proposta','i-pen'],['carteira','Carteira','i-flow'],['estudo','Estudo','i-book']];
+$('snav').innerHTML=NAV.map(n=>`<button class="nav" data-go="${n[0]}"><svg><use href="#${n[2]}"/></svg>${n[1]}</button>`).join('');
+$('tnav').innerHTML=NAV.filter(n=>n[0]!=='estudo').map(n=>`<button class="nav" data-go="${n[0]}"><svg><use href="#${n[2]}"/></svg>${n[1]}</button>`).join('');
+const PROD={'Autopeças':[['Pastilha de freio dianteira',182.4,149.9],['Óleo 5W30 sintético 1L',61.2,47.9],['Amortecedor traseiro',418,339]],
+'Farmácia':[['Dipirona 1g 10 comp.',14.9,9.99],['Protetor solar FPS 50',96.5,74.9],['Fralda infantil G 30 un.',89.9,62.9]],
+'Combustíveis':[['Gasolina comum (litro)',6.48,6.19],['Diesel S10 (litro)',6.21,5.97],['Etanol (litro)',4.62,4.39]],
+'Material de construção':[['Cimento CP II 50kg',41.8,34.9],['Tinta acrílica 18L',389,299],['Argamassa AC-II 20kg',28.6,22.5]],
+'Bebidas':[['Cerveja lata 350ml (12 un.)',52.8,41.9],['Refrigerante 2L',11.4,8.99],['Água mineral 1,5L (6 un.)',19.9,14.5]],
+'Supermercado':[['Biscoito recheado 140g',4.9,3.49],['Sabão em pó 1,6kg',29.9,22.9],['Chocolate barra 90g',9.8,6.99]],
+'Indústria':[['Disco de desbaste 7" (revenda)',27.5,21.9],['Eletrodo 2,5mm 1kg',48.9,39.5],['Óleo de corte 20L',412,349]]};
+const CO=[
+{n:'Auto Peças Horizonte',c:'Contagem',uf:'MG',seg:'Autopeças',reg:'Lucro Real',fat:38,st:.7,en:.015,pis:false},
+{n:'Rede Farma Vida',c:'Belo Horizonte',uf:'MG',seg:'Farmácia',reg:'Lucro Real',fat:62,st:.85,en:.012,pis:false},
+{n:'Construmais Materiais',c:'Campinas',uf:'SP',seg:'Material de construção',reg:'Lucro Presumido',fat:24,st:.55,en:.01,pis:true},
+{n:'Posto Estrela do Vale',c:'Uberlândia',uf:'MG',seg:'Combustíveis',reg:'Lucro Presumido',fat:51,st:.9,en:.008,pis:false},
+{n:'Distribuidora Bebidas Sul',c:'Niterói',uf:'RJ',seg:'Bebidas',reg:'Lucro Real',fat:85,st:.8,en:.01,pis:false},
+{n:'Supermercado Bom Preço',c:'Sorocaba',uf:'SP',seg:'Supermercado',reg:'Lucro Real',fat:140,st:.4,en:.02,pis:false},
+{n:'Metalúrgica Ferrobras',c:'Betim',uf:'MG',seg:'Indústria',reg:'Lucro Real',fat:95,st:.1,en:.05,pis:true}];
+const YRS=[2021,2022,2023,2024,2025,2026],sel=y=>1+.11*(2026-y),frac=y=>y===2021?2/12:y===2026?10/12:1;
+CO.forEach(c=>{
+  const mk=fn=>{const o={};YRS.forEach(y=>o[y]=fn(y)*frac(y)*sel(y));return o};
+  const T=[];
+  const st=mk(()=>c.fat*1e6*c.st*.075*.18);T.push({k:'st',t:'ICMS-ST cobrado sobre preço presumido maior que o de venda',o:'SEFAZ',p:['ok','Pacificada'],ref:'STF Tema 201',via:'Pedido administrativo',y:st});
+  const en=mk(y=>y>=2024?c.fat*1e6*c.en*.07:0);T.push({k:'en',t:'ICMS da energia acima da alíquota geral, desde 2024',o:'SEFAZ',p:['wa','Pacificada com corte'],ref:'STF Tema 745',via:'Ação judicial',y:en});
+  if(c.pis)T.push({k:'pi',t:'ICMS que ficou na base do PIS e da COFINS',o:'Receita',p:['ok','Pacificada'],ref:'STF Tema 69',via:'Compensação (PER/DCOMP)',y:mk(()=>c.fat*1e6*.18*.0925*.35)});
+  T.push({k:'du',t:'Guia paga em duplicidade',o:'SEFAZ',p:['ok','Direito direto'],ref:'CTN art. 165',via:'Pedido administrativo',y:mk(y=>y===2023?c.fat*1e3*1.9:0)});
+  T.forEach(t=>t.v=Object.values(t.y).reduce((a,b)=>a+b,0));
+  c.T=T.filter(t=>t.v>0);c.tot=c.T.reduce((a,t)=>a+t.v,0);
+  c.old=c.T.reduce((a,t)=>a+(t.y[2021]||0),0)/2;
+  c.ini=c.n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
+});
+const mx=Math.max(...CO.map(c=>c.tot));CO.forEach(c=>c.sc=Math.round(45+55*c.tot/mx));
+CO.sort((a,b)=>b.tot-a.tot);
+let cur=null,ran=false,seg='Todos';
+let cart=[{n:'Rede Farma Vida',v:1.92e6,s:2},{n:'Posto Estrela do Vale',v:1.41e6,s:3},{n:'Construmais Materiais',v:6.1e5,s:1},{n:'Distribuidora Bebidas Sul',v:2.6e6,s:0},{n:'Auto Peças Horizonte',v:8.8e5,s:4}];
+function kpis(){
+  const f=+$('fee').value/100,all=cart.reduce((a,x)=>a+x.v,0),ped=cart.filter(x=>x.s>=2&&x.s<4).reduce((a,x)=>a+x.v,0);
+  const pres=CO.reduce((a,c)=>a+c.old,0);
+  $('kpis').innerHTML=[['Crédito mapeado',R(all),''],['Em pedido',R(ped),''],['Honorário previsto',R(all*f),''],['Prescreve em 30 dias',R(pres),'alert']].map(k=>`<div class="card kpi ${k[2]}"><span class="sm mut">${k[0]}</span><div class="v money">${k[1]}</div></div>`).join('');
+  $('hot').innerHTML=CO.slice(0,3).map(row).join('');
+}
+const row=c=>`<button class="row" data-co="${c.n}"><span class="av">${c.ini}</span><span><b>${c.n}</b><span class="sm mut">${c.seg} · ${c.c}/${c.uf} · ${c.reg}</span></span><span class="r"><b class="money">${R(c.tot*.7)} a ${R(c.tot*1.2)}</b><span class="pill ${c.sc>75?'ok':''}"><i></i>${c.sc>75?'Alto potencial':c.sc>58?'Médio':'Baixo'}</span></span></button>`;
+function list(){
+  const q=$('q').value.toLowerCase();
+  const L=CO.filter(c=>(seg==='Todos'||c.seg===seg)&&(c.n+c.c).toLowerCase().includes(q));
+  $('list').innerHTML=L.length?L.map(row).join(''):'<p class="mut" style="padding:18px 4px">Nada com esse filtro.</p>';
+}
+$('fSeg').innerHTML=['Todos',...new Set(CO.map(c=>c.seg))].map(s=>`<button class="chip" aria-pressed="${s==='Todos'}" data-s="${s}">${s}</button>`).join('');
+$('fSeg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;seg=b.dataset.s;[...$('fSeg').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===seg));list()};
+$('q').oninput=list;
+document.addEventListener('click',e=>{const r=e.target.closest('[data-co]');if(r){pick(r.dataset.co);go('diagnostico')}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+const SRC=[['SPED','EFD ICMS/IPI','60 arquivos mensais','SEFAZ'],['NF-e','XML das notas','entradas e saídas','SEFAZ'],['e-CAC','Procuração na Receita','guias pagas, DCTF, PER/DCOMP','Receita'],['EFD','EFD-Contribuições','base do PIS e da COFINS','Receita']];
+function pick(n){
+  cur=CO.find(c=>c.n===n);ran=false;
+  $('dName').textContent=cur.n;$('dMeta').textContent=`${cur.seg} · ${cur.c}/${cur.uf} · ${cur.reg} · fatura cerca de R$ ${cur.fat} mi por ano`;
+  $('dPill').className='pill wa';$('dPill').innerHTML='<i></i>Aguardando autorização';
+  $('srcs').innerHTML=SRC.map((s,i)=>`<div class="src" id="src${i}"><span class="ic">${s[0]}</span><span class="tx"><b style="font-size:15px">${s[1]}</b><br><span class="sm mut">${s[2]}</span></span><span class="st mut">Pendente</span></div>`).join('');
+  $('files').innerHTML='';$('cnt').textContent='R$ 0';$('years').innerHTML='';$('laudoCard').hidden=true;$('run').disabled=false;
+  ['s1','s2','s3'].forEach((s,i)=>$(s).className=i<1?'on':'');doc();
+}
+let tm=[];const later=(f,ms)=>tm.push(setTimeout(f,ms));
+function run(){
+  if(!cur)pick(CO[0].n);if(ran)return;
+  $('run').disabled=true;$('s2').className='on';
+  SRC.forEach((s,i)=>later(()=>{const el=$('src'+i);el.classList.add('done');el.querySelector('.st').textContent='Autorizado';el.querySelector('.st').classList.remove('mut')},250+i*300));
+  later(()=>{$('dPill').className='pill ok';$('dPill').innerHTML='<i></i>Lendo dados autorizados'},1400);
+  const fl=[];for(let y=2026,m=10;fl.length<60;){fl.push(`EFD_ICMS_IPI_${y}-${String(m).padStart(2,'0')}.txt`);if(--m===0){m=12;y--}}
+  const T0=1500,DUR=4200;
+  fl.forEach((f,i)=>later(()=>{const d=document.createElement('div');d.textContent=f;$('files').prepend(d);if($('files').children.length>8)$('files').lastChild.remove()},T0+i*(DUR/60)));
+  const t0=performance.now()+T0;
+  const tick=()=>{const p=Math.min(1,Math.max(0,(performance.now()-t0)/DUR));$('cnt').textContent=R(cur.tot*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);else done()};
+  later(()=>requestAnimationFrame(tick),T0);
+}
+function done(){
+  ran=true;$('s3').className='on';$('cnt').textContent=R(cur.tot);
+  $('dPill').innerHTML='<i></i>Laudo pronto';
+  $('cntSub').textContent=`${cur.T.length} teses com valor · 2021 sai do prazo mês a mês`;
+  const by=YRS.map(y=>[y,cur.T.reduce((a,t)=>a+t.y[y],0)]),m=Math.max(...by.map(b=>b[1]));
+  $('years').innerHTML=by.map(([y,v])=>`<div class="yr ${y===2021?'old':''}"><span>${y}</span><span class="t"><span style="width:0" data-w="${v/m*100}"></span></span><span class="num" style="text-align:right">${R(v)}</span></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('#years [data-w]').forEach(s=>s.style.width=s.dataset.w+'%'));
+  const P=PROD[cur.seg];
+  $('laudo').innerHTML=cur.T.map((t,i)=>`<details class="lau" ${i===0?'open':''}><summary><span><b>${t.t}</b><br><span class="pill ${t.p[0]}" style="margin-top:6px"><i></i>${t.p[1]} · ${t.ref}</span> <span class="sm mut">${t.o} · ${t.via}</span></span><b class="money">${R(t.v)}</b></summary>
+  <div class="ev">${ev(t,P)}</div></details>`).join('');
+  $('laudoCard').hidden=false;doc();
+}
+function ev(t,P){
+  if(t.k==='st')return P.filter(p=>p[2]).map((p,i)=>`<div><span>${p[0]}<br><span class="mut">NF-e ${48210+i*713} · ${['mar','jul','out'][i]}/2024 · base presumida ${B(p[1])}, vendido a ${B(p[2])}</span></span><b class="money">${B((p[1]-p[2])*.18)} /un.</b></div>`).join('')+`<div><span class="mut">+ ${(31000+cur.fat*120).toLocaleString('pt-BR')} itens com a mesma diferença</span><span></span></div>`;
+  if(t.k==='en')return `<div><span>Faturas de energia da concessionária<br><span class="mut">Alíquota cobrada 25%, alíquota geral 18% · 34 faturas desde jan/2024</span></span><b class="money">${B(t.v/34)} /mês</b></div>`;
+  if(t.k==='pi')return `<div><span>EFD-Contribuições, blocos M210 e M610<br><span class="mut">ICMS somado à receita bruta antes de calcular PIS e COFINS</span></span><b class="money">60 meses</b></div>`;
+  return `<div><span>DARE/GNRE nº 2023.0411.88 pago 2 vezes<br><span class="mut">Mesmo período, mesmo código de receita</span></span><b class="money">${B(t.v)}</b></div>`;
+}
+$('run').onclick=run;
+function doc(){
+  const f=+$('fee').value;$('feeL').textContent=f+'%';
+  if(!cur||!ran){$('doc').innerHTML='<p style="color:#555">Rode um diagnóstico pra ver a proposta aqui.</p>';$('pE').textContent='—';$('pH').textContent='—';return}
+  const v=cur.tot,d=new Date().toLocaleDateString('pt-BR');
+  $('pE').textContent=R(v*(1-f/100));$('pH').textContent=R(v*f/100);
+  $('doc').innerHTML=`<div class="lh"><span>RESTITUA · Recuperação tributária</span><span>${d}</span></div>
+  <h3>${cur.n}</h3><p style="color:#555">Diagnóstico de nov/2021 a out/2026, feito com os dados que a empresa autorizou.</p>
+  <table>${cur.T.map(t=>`<tr><td>${t.t}</td><td class="money">${R(t.v)}</td></tr>`).join('')}<tr class="tot"><td>Total recuperável, com SELIC</td><td class="money">${R(v)}</td></tr></table>
+  <p><b>Sem custo antecipado.</b> Honorário de ${f}% sobre o que for devolvido ou compensado. Se não voltar nada, não há cobrança.</p>
+  <p style="margin-top:10px"><b>Prazo.</b> Cada mês de 2021 sai do prazo de 5 anos no mês seguinte. Protocolar agora preserva cerca de ${R(cur.old)} que vencem em 30 dias.</p>`;
+  const txt=`Olá! Terminamos o diagnóstico da ${cur.n}. Achamos cerca de ${R(v)} pagos a mais nos últimos 5 anos, já corrigidos pela SELIC. Vocês não pagam nada antes: o honorário é ${f}% do que voltar. Tem uma parte que sai do prazo este mês. Podemos falar 15 minutos?`;
+  $('waBtn').href='https://wa.me/?text='+encodeURIComponent(txt);$('copy').dataset.t=txt;
+}
+$('fee').oninput=()=>{doc();kpis()};
+$('copy').onclick=()=>{const b=$('copy');try{navigator.clipboard.writeText(b.dataset.t||'').then(()=>b.textContent='Copiado',()=>b.textContent='Não deu pra copiar')}catch(e){b.textContent='Não deu pra copiar'}};
+$('toCart').onclick=()=>{if(cur&&ran&&!cart.some(x=>x.n===cur.n))cart.push({n:cur.n,v:cur.tot,s:1});go('carteira')};
+const COL=['Diagnóstico','Proposta','Protocolado','Deferido','No caixa'];
+function lane(){
+  const f=+$('fee').value/100,sum=a=>a.reduce((s,x)=>s+x.v*f,0);
+  $('cK').innerHTML=[['Negociando',sum(cart.filter(x=>x.s<2))],['Protocolado',sum(cart.filter(x=>x.s===2))],['A receber',sum(cart.filter(x=>x.s===3))],['Honorário no caixa',sum(cart.filter(x=>x.s===4))]].map((k,i)=>`<div class="card kpi"><span class="sm mut">${k[0]}</span><div class="v money" ${i===3?'style="color:var(--gd)"':''}>${R(k[1])}</div></div>`).join('');
+  $('lane').innerHTML=COL.map((c,i)=>{const it=cart.filter(x=>x.s===i);return `<div class="col"><h3><span>${c}</span><span>${it.length}</span></h3>${it.map(x=>`<div class="tk"><b>${x.n}</b><span class="mut money">${R(x.v)} · honorário ${R(x.v*f)}</span>${i<4?`<br><button class="btn" data-mv="${cart.indexOf(x)}">Avançar</button>`:''}</div>`).join('')||'<p class="sm mut">Vazio</p>'}</div>`}).join('');
+}
+$('lane').onclick=e=>{const b=e.target.closest('[data-mv]');if(b){cart[+b.dataset.mv].s++;lane();kpis()}};
+function go(v){
+  if(!NAV.some(n=>n[0]===v))v='inicio';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
+  if(v==='carteira')lane();if(v==='proposta')doc();if(v==='diagnostico'&&!cur)pick(CO[0].n);
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo({top:0});
+}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('comp').innerHTML=[['Tributo Devido','Robô que lê SPED e acha PIS/COFINS, ICMS e IPI. Paga comissão a contador parceiro.','R$ 4,5 bi processados'],['RevizIA','Plataforma fiscal com agentes de IA e recuperação.','R$ 1,2 bi recuperados'],['ROIT','Robôs com tributaristas. Via administrativa de 3 meses a 2 anos.','R$ 1 bi recuperado'],['e-Auditoria','Software pra contador, com módulo de ICMS-ST.','Não divulgado'],['BMS','Consultoria com IA própria e legaltech pro contencioso.','Não divulgado']].map(r=>`<tr><td><b>${r[0]}</b></td><td class="mut">${r[1]}</td><td class="money">${r[2]}</td></tr>`).join('');
+$('tes').innerHTML=[['ICMS-ST com base presumida acima da venda','Pacificada · STF Tema 201','Estados travam a devolução. Costuma virar compensação.'],['ICMS da energia acima da alíquota geral','Pacificada · STF Tema 745','Só de 2024 em diante. Conferir a lei de cada estado.'],['ICMS na base do PIS e da COFINS','Pacificada · STF Tema 69','A maioria já exclui. Sobra pra quem não ajustou.'],['Guia paga em duplicidade','CTN art. 165','Ticket menor, mas rápido e seguro.'],['Crédito de produtos intermediários','Em julgamento · STF Tema 1465','Janela futura pra indústria.']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mut">${r[2]}</td></tr>`).join('');
+$('dif').innerHTML=['<b>ICMS-ST do varejo regional.</b> <span class="mut">Autopeças, farmácia, posto, bebida. Os grandes miram o federal e a indústria.</span>','<b>Prova linha a linha.</b> <span class="mut">Cada real aponta a nota. O financeiro assina sem medo.</span>','<b>Risco por tese na cara.</b> <span class="mut">Verde, amarelo, cinza. O setor tem fama de vender tese podre.</span>','<b>Parecer assinado por tributarista.</b> <span class="mut">Se o estado negar, o processo já está pronto.</span>','<b>Canal de contadores.</b> <span class="mut">O contador já tem o SPED e a confiança do cliente.</span>'].map(x=>`<li>${x}</li>`).join('');
+const SL=[['n','Clientes fechados por mês',1,15,1,3,v=>v],['t','Recuperação média por cliente',50,1500,50,300,v=>R(v*1e3)],['d','Meses até o crédito sair',3,24,1,9,v=>v+' meses'],['p','Pedidos deferidos',30,95,5,70,v=>v+'%'],['c','Custo fixo por mês',5,60,5,15,v=>R(v*1e3)]];
+$('sl').innerHTML=SL.map(s=>`<label style="display:block;margin-bottom:6px"><span style="display:flex;justify-content:space-between" class="sm"><span>${s[1]}</span><b id="lv-${s[0]}" class="num"></b></span><input type="range" id="sl-${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}"></label>`).join('');
+function cash(){
+  const g=k=>+$('sl-'+k).value;SL.forEach(s=>$('lv-'+s[0]).textContent=s[6](g(s[0])));
+  const inc=g('n')*g('t')*1e3*g('p')/100*.2,cf=g('c')*1e3;let acc=0,low=0,be=null;const rows=[];
+  for(let m=1;m<=24;m++){acc+=(m>g('d')?inc:0)-cf;low=Math.min(low,acc);if(be===null&&m>g('d')&&acc>=0)be=m;if(m%4===0)rows.push([m,acc])}
+  const mm=Math.max(...rows.map(r=>Math.abs(r[1])),1);
+  $('cashK').innerHTML=[['Caixa necessário',R(-low)],['Volta ao zero',be?'mês '+be:'depois de 24'],['Honorário por mês',R(inc)]].map(k=>`<div class="card kpi" style="padding:12px"><span class="sm mut">${k[0]}</span><div class="v money" style="font-size:19px">${k[1]}</div></div>`).join('');
+  $('cash').innerHTML=rows.map(([m,v])=>`<div class="yr ${v<0?'old':''}"><span>m${m}</span><span class="t"><span style="width:${Math.abs(v)/mm*100}%"></span></span><span class="num" style="text-align:right">${v<0?'-':''}${R(Math.abs(v))}</span></div>`).join('');
+}
+$('sl').oninput=cash;
+let demoOn=false;
+function demo(){
+  stop();demoOn=true;$('demo').hidden=false;
+  const S=(t,ms,f)=>later(()=>{if(!demoOn)return;$('demoT').textContent=t;f&&f()},ms);
+  S('1 de 4 · O radar acha quem pagou a mais',0,()=>go('radar'));
+  S('2 de 4 · A empresa autoriza e o app lê 60 meses',2600,()=>{pick(CO[1].n);go('diagnostico');later(run,700)});
+  S('3 de 4 · Laudo com a nota fiscal de cada real',9600,()=>{const l=$('laudoCard');l.scrollIntoView({behavior:'smooth',block:'start'})});
+  S('4 de 4 · Proposta pronta, honorário só no êxito',13800,()=>go('proposta'));
+  S('Pronto. Agora mexa você mesmo',18500,()=>later(()=>{if(demoOn)stop()},2600));
+}
+function stop(){demoOn=false;tm.forEach(clearTimeout);tm=[];$('demo').hidden=true;if(cur&&!ran)$('run').disabled=false}
+$('playDemo').onclick=demo;$('demoX').onclick=stop;
+kpis();list();cash();go(location.hash.slice(1)||'inicio');
+}
+</script>
+</body>
+</html>
